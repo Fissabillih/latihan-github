@@ -30,8 +30,9 @@
                         @foreach ($obats as $obat)
                             <option value="{{ $obat->id }}"
                                 data-nama="{{ $obat->nama_obat }}"
-                                data-harga="{{ $obat->harga }}">
-                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga) }}
+                                data-harga="{{ $obat->harga }}"
+                                {{ $obat->stok <= 0 ? 'disabled' : '' }}>
+                                {{ $obat->nama_obat }} - Rp{{ number_format($obat->harga, 0, ',', '.') }}
                             </option>
                         @endforeach
                     </select>
@@ -52,7 +53,7 @@
                 {{-- Total Harga --}}
                 <div class="form-control mb-5">
                     <label class="label pb-1">
-                        <span class="text-sm font-semibold text-gray-700">Total Harga</span>
+                        <span class="text-sm font-semibold text-gray-700">Total Harga Obat</span>
                     </label>
                     <div class="input input-bordered w-full rounded-lg flex items-center bg-slate-50 text-slate-700 font-bold" id="total-harga">
                         Rp 0
@@ -118,7 +119,7 @@
                 const item = document.createElement('li');
                 item.className = 'flex items-center justify-between px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700';
                 item.innerHTML = `
-                    <span>${obat.nama} — <span class="font-semibold">Rp ${obat.harga.toLocaleString()}</span></span>
+                    <span>${obat.nama} — <span class="font-semibold">Rp ${obat.harga.toLocaleString('id-ID')}</span></span>
                     <button type="button"
                         onclick="hapusObat(${index})"
                         class="btn btn-sm bg-red-500 hover:bg-red-600 text-white border-none rounded-lg px-3">
@@ -129,7 +130,7 @@
             });
 
             inputBiaya.value = total;
-            totalHargaEl.textContent = `Rp ${total.toLocaleString()}`;
+            totalHargaEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
             inputObatJson.value = JSON.stringify(daftarObat.map(o => o.id));
         }
 

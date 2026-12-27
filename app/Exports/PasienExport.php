@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Exports;
+
+use App\Models\User;
+use Illuminate\Support\Enumerable;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+
+class PasienExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize, WithStyles
+{
+    private int $rowNumber = 0;
+
+    public function collection(): Enumerable
+    {
+        return User::where('role', 'pasien')->orderBy('nama')->get();
+    }
+
+    public function headings(): array
+    {
+        return [
+            'No',
+            'Nama Pasien',
+            'Email',
+            'No. KTP',
+            'No. HP',
+            'Alamat',
+        ];
+    }
+
+    public function map(mixed $pasien): array
+    {
+        $this->rowNumber++;
+
+        return [
+            $this->rowNumber,
+            $pasien->nama,
+            $pasien->email,
+            $pasien->no_ktp ?? '-',
+            $pasien->no_hp ?? '-',
+            $pasien->alamat ?? '-',
+        ];
+    }
+
+    public function styles(Worksheet $sheet): ?array
+    {
+        return [
+            1 => ['font' => ['bold' => true]],
+        ];
+    }
+}
